@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaBoost Pro - Free Instagram Followers & Likes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #833ab4;
+            --secondary: #fd1d1d;
+            --accent: #fcb045;
+            --light: #ffffff;
+            --dark: #121212;
+            --gray: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            z-index: -1;
+            animation: shine 8s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+        }
+
+        .form-container {
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .form-container.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-container h2 {
+            margin-bottom: 15px;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .form-container input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-container input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(131, 58, 180, 0.2);
+        }
+
+        .quantity-selector {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+
+        .quantity-option {
+            width: 30%;
+            padding: 10px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-option:hover {
+            border-color: var(--primary);
+            background-color: rgba(131, 58, 180, 0.05);
+        }
+
+        .quantity-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(131, 58, 180, 0.1);
+        }
+
+        .loading-container {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .loading-container.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #eee;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            animation: progress 3s ease-in-out forwards;
+        }
+
+        @keyframes progress {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .success-container.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 40px;
+            margin-bottom: 20px;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .testimonials {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .testimonials h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .testimonial {
+            background-color: var(--gray);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            font-style: italic;
+            color: #555;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            margin-top: 5px;
+            font-style: normal;
+            color: var(--primary);
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .floating-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-icon {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-icons">
+        <i class="floating-icon fab fa-instagram" style="font-size: 40px; left: 10%; animation-delay: 0s;"></i>
+        <i class="floating-icon fab fa-instagram" style="font-size: 30px; left: 20%; animation-delay: 2s;"></i>
+        <i class="floating-icon fab fa-instagram" style="font-size: 50px; left: 35%; animation-delay: 5s;"></i>
+        <i class="floating-icon fab fa-instagram" style="font-size: 25px; left: 50%; animation-delay: 7s;"></i>
+        <i class="floating-icon fab fa-instagram" style="font-size: 45px; left: 65%; animation-delay: 1s;"></i>
+        <i class="floating-icon fab fa-instagram" style="font-size: 35px; left: 80%; animation-delay: 4s;"></i>
+        <i class="floating-icon fab fa-instagram" style="font-size: 30px; left: 90%; animation-delay: 6s;"></i>
+    </div>
+
+    <div class="container">
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+        
+        <h1>InstaBoost Pro</h1>
+        <p class="subtitle">Get real followers and likes — instantly and free!</p>
+        
+        <div class="stats-container">
+            <div class="stat">
+                <div class="stat-value">2M+</div>
+                <div class="stat-label">Happy Users</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">50M+</div>
+                <div class="stat-label">Followers Delivered</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">99%</div>
+                <div class="stat-label">Satisfaction</div>
+            </div>
+        </div>
+        
+        <div class="button-container">
+            <button class="btn btn-primary" id="followersBtn">
+                <i class="fas fa-users"></i> Get Free Followers
+            </button>
+            <button class="btn btn-secondary" id="likesBtn">
+                <i class="fas fa-heart"></i> Get Free Likes
+            </button>
+        </div>
+        
+        <div id="followersForm" class="form-container">
+            <h2>Enter Your Instagram Profile URL</h2>
+            <input type="text" id="instagramUrl" placeholder="e.g., https://www.instagram.com/yourprofile/">
+            <button class="btn" id="nextBtn">Next →</button>
+        </div>
+        
+        <div id="quantityForm" class="form-container">
+            <h2>Select Number of Followers</h2>
+            <div class="quantity-selector">
+                <div class="quantity-option" data-quantity="100">100</div>
+                <div class="quantity-option" data-quantity="500">500</div>
+                <div class="quantity-option" data-quantity="1000">1000</div>
+            </div>
+            <input type="number" id="customQuantity" placeholder="Or enter custom amount (10-10000)">
+            <button class="btn" id="submitBtn">Submit Request</button>
+        </div>
+        
+        <div id="loading" class="loading-container">
+            <div class="spinner"></div>
+            <p>Boosting your profile... Please wait.</p>
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+        </div>
+        
+        <div id="success" class="success-container">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>Success!</h2>
+            <p>Your followers will be delivered to your account within 24 hours.</p>
+        </div>
+        
+        <div class="testimonials">
+            <h3>What Our Users Say</h3>
+            <div class="testimonial">
+                "This service is amazing! I gained 1000 followers in just one day."
+                <div class="testimonial-author">- @travelblogger</div>
+            </div>
+            <div class="testimonial">
+                "Finally, a service that actually delivers what it promises!"
+                <div class="testimonial-author">- @fitnesscoach</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 InstaBoost Pro. Not affiliated with Instagram.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const followersBtn = document.getElementById('followersBtn');
+            const likesBtn = document.getElementById('likesBtn');
+            const followersForm = document.getElementById('followersForm');
+            const quantityForm = document.getElementById('quantityForm');
+            const loading = document.getElementById('loading');
+            const success = document.getElementById('success');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            const instagramUrl = document.getElementById('instagramUrl');
+            const customQuantity = document.getElementById('customQuantity');
+            const quantityOptions = document.querySelectorAll('.quantity-option');
+            let selectedQuantity = 0;
+
+            followersBtn.addEventListener('click', () => {
+                followersForm.classList.add('active');
+                followersBtn.style.display = 'none';
+                likesBtn.style.display = 'none';
+            });
+
+            likesBtn.addEventListener('click', () => {
+                alert('Likes feature coming soon!');
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (instagramUrl.value.includes('instagram.com')) {
+                    followersForm.classList.remove('active');
+                    quantityForm.classList.add('active');
+                } else {
+                    alert('Please enter a valid Instagram URL.');
+                }
+            });
+
+            quantityOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    quantityOptions.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    selectedQuantity = parseInt(option.getAttribute('data-quantity'));
+                    customQuantity.value = '';
+                });
+            });
+
+            customQuantity.addEventListener('input', () => {
+                quantityOptions.forEach(opt => opt.classList.remove('selected'));
+                selectedQuantity = parseInt(customQuantity.value) || 0;
+            });
+
+            submitBtn.addEventListener('click', async () => {
+                const qty = selectedQuantity || parseInt(customQuantity.value);
+                if (qty < 10 || qty > 10000) {
+                    alert('Please enter a quantity between 10 and 10,000.');
+                    return;
+                }
+
+                quantityForm.classList.remove('active');
+                loading.classList.add('active');
+
+                // Simulate sending data to backend
+                setTimeout(() => {
+                    loading.classList.remove('active');
+                    success.classList.add('active');
+                    
+                    // In a real application, you would send the data to your backend here
+                    console.log('Sending data:', {
+                        url: instagramUrl.value,
+                        quantity: qty
+                    });
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
